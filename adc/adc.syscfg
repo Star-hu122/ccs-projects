@@ -1,0 +1,102 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "MSPM0G350X" --part "Default" --package "LQFP-64(PM)" --product "mspm0_sdk@2.10.00.04"
+ * @v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --product "mspm0_sdk@2.10.00.04"
+ * @versions {"tool":"1.27.0+4565"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const ADC12    = scripting.addModule("/ti/driverlib/ADC12", {}, false);
+const ADC121   = ADC12.addInstance();
+const Board    = scripting.addModule("/ti/driverlib/Board");
+const COMP     = scripting.addModule("/ti/driverlib/COMP", {}, false);
+const COMP1    = COMP.addInstance();
+const COMPARE  = scripting.addModule("/ti/driverlib/COMPARE", {}, false);
+const COMPARE1 = COMPARE.addInstance();
+const GPIO     = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const GPIO1    = GPIO.addInstance();
+const SYSCTL   = scripting.addModule("/ti/driverlib/SYSCTL");
+const TIMER    = scripting.addModule("/ti/driverlib/TIMER", {}, false);
+const TIMER1   = TIMER.addInstance();
+const UART     = scripting.addModule("/ti/driverlib/UART", {}, false);
+const UART1    = UART.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+ADC121.$name                    = "ADC12_0";
+ADC121.powerDownMode            = "DL_ADC12_POWER_DOWN_MODE_MANUAL";
+ADC121.repeatMode               = true;
+ADC121.enabledInterrupts        = ["DL_ADC12_INTERRUPT_DMA_DONE"];
+ADC121.configureDMA             = true;
+ADC121.sampCnt                  = 6;
+ADC121.enabledDMATriggers       = ["DL_ADC12_DMA_MEM10_RESULT_LOADED"];
+ADC121.enableFIFO               = true;
+ADC121.sampleTime0              = "62.5us";
+ADC121.DMA_CHANNEL.$name        = "DMA_CH0";
+ADC121.DMA_CHANNEL.addressMode  = "f2b";
+ADC121.DMA_CHANNEL.transferMode = "FULL_CH_REPEAT_SINGLE";
+ADC121.peripheral.$assign       = "ADC1";
+ADC121.adcPin0Config.$name      = "ti_driverlib_gpio_GPIOPinGeneric0";
+
+
+COMP1.hysteresis                            = "DL_COMP_HYSTERESIS_30";
+COMP1.vSource                               = "DL_COMP_REF_SOURCE_VDDA_DAC";
+COMP1.channelEnable                         = ["NEG"];
+COMP1.controlSelect                         = "DL_COMP_DAC_CONTROL_SW";
+COMP1.pubChanID                             = 1;
+COMP1.enabledEvents                         = ["DL_COMP_EVENT_OUTPUT_EDGE"];
+COMP1.$name                                 = "COMP";
+COMP1.peripheral.$assign                    = "COMP0";
+COMP1.peripheral.compPinNeg0.$assign        = "PA27";
+COMP1.compPinNeg0Config.$name               = "ti_driverlib_gpio_GPIOPinGeneric4";
+COMP1.compPinNeg0Config.hideOutputInversion = scripting.forceWrite(false);
+
+COMPARE1.$name              = "COMPARE_0";
+COMPARE1.timerPeriod        = 65535;
+COMPARE1.subscriberPort     = "FSUB0";
+COMPARE1.subscriberChannel  = 1;
+COMPARE1.compareMode        = "EDGE_COUNT_UP";
+COMPARE1.triggerSelect      = "Trigger";
+COMPARE1.peripheral.$assign = "TIMG0";
+
+GPIO1.$name                          = "GPIO_LEDS";
+GPIO1.port                           = "PORTA";
+GPIO1.portSegment                    = "Lower";
+GPIO1.associatedPins[0].$name        = "USER_LED_1";
+GPIO1.associatedPins[0].assignedPin  = "0";
+GPIO1.associatedPins[0].initialValue = "SET";
+GPIO1.associatedPins[0].pin.$assign  = "PA0";
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn           = true;
+
+TIMER1.$name            = "TIMER_0";
+TIMER1.timerMode        = "PERIODIC";
+TIMER1.timerClkPrescale = 256;
+TIMER1.timerStartTimer  = true;
+TIMER1.interrupts       = ["ZERO"];
+TIMER1.timerClkDiv      = 4;
+TIMER1.timerPeriod      = "2s";
+
+UART1.$name                    = "UART_0";
+UART1.peripheral.rxPin.$assign = "PA11";
+UART1.peripheral.txPin.$assign = "PA10";
+UART1.txPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric1";
+UART1.rxPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric2";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+ADC121.DMA_CHANNEL.peripheral.$suggestSolution = "DMA_CH0";
+ADC121.peripheral.adcPin0.$suggestSolution     = "PA15";
+Board.peripheral.$suggestSolution              = "DEBUGSS";
+Board.peripheral.swclkPin.$suggestSolution     = "PA20";
+Board.peripheral.swdioPin.$suggestSolution     = "PA19";
+TIMER1.peripheral.$suggestSolution             = "TIMA0";
+UART1.peripheral.$suggestSolution              = "UART0";

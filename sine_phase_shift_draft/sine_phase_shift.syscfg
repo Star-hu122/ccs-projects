@@ -1,0 +1,174 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "MSPM0G350X" --part "Default" --package "LQFP-64(PM)" --product "mspm0_sdk@2.10.00.04"
+ * @v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --product "mspm0_sdk@2.10.00.04"
+ * @versions {"tool":"1.27.0+4565"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const ADC12    = scripting.addModule("/ti/driverlib/ADC12", {}, false);
+const ADC121   = ADC12.addInstance();
+const ADC122   = ADC12.addInstance();
+const COMP     = scripting.addModule("/ti/driverlib/COMP", {}, false);
+const COMP1    = COMP.addInstance();
+const COMPARE  = scripting.addModule("/ti/driverlib/COMPARE", {}, false);
+const COMPARE1 = COMPARE.addInstance();
+const DAC12    = scripting.addModule("/ti/driverlib/DAC12");
+const DMA      = scripting.addModule("/ti/driverlib/DMA");
+const GPIO     = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const GPIO1    = GPIO.addInstance();
+const SPI      = scripting.addModule("/ti/driverlib/SPI", {}, false);
+const SPI1     = SPI.addInstance();
+const SYSCTL   = scripting.addModule("/ti/driverlib/SYSCTL");
+const TIMER    = scripting.addModule("/ti/driverlib/TIMER", {}, false);
+const TIMER1   = TIMER.addInstance();
+const TIMER2   = TIMER.addInstance();
+const TIMER3   = TIMER.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+const divider6       = system.clockTree["PLL_CLK2X_DIV"];
+divider6.divideValue = 4;
+
+const divider7       = system.clockTree["PLL_PDIV"];
+divider7.divideValue = 2;
+
+const divider9       = system.clockTree["UDIV"];
+divider9.divideValue = 2;
+
+const gate8  = system.clockTree["MFPCLKGATE"];
+gate8.enable = true;
+
+const multiplier2         = system.clockTree["PLL_QDIV"];
+multiplier2.multiplyValue = 10;
+
+const mux8       = system.clockTree["HSCLKMUX"];
+mux8.inputSelect = "HSCLKMUX_SYSPLL2X";
+
+ADC121.$name                      = "ADC12_0";
+ADC121.repeatMode                 = true;
+ADC121.trigSrc                    = "DL_ADC12_TRIG_SRC_EVENT";
+ADC121.adcMem0trig                = "DL_ADC12_TRIGGER_MODE_TRIGGER_NEXT";
+ADC121.subChanID                  = 1;
+ADC121.sampleTime0                = "400ns";
+ADC121.enabledDMATriggers         = ["DL_ADC12_DMA_MEM0_RESULT_LOADED"];
+ADC121.enabledInterrupts          = ["DL_ADC12_INTERRUPT_MEM0_RESULT_LOADED"];
+ADC121.peripheral.adcPin0.$assign = "PA27";
+ADC121.adcPin0Config.$name        = "ti_driverlib_gpio_GPIOPinGeneric0";
+
+ADC122.$name                      = "ADC12_KEY";
+ADC122.repeatMode                 = true;
+ADC122.adcMem0chansel             = "DL_ADC12_INPUT_CHAN_2";
+ADC122.peripheral.adcPin2.$assign = "PA17";
+ADC122.adcPin2Config.$name        = "ti_driverlib_gpio_GPIOPinGeneric3";
+
+const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
+
+COMP1.$name                   = "COMP_0";
+COMP1.channelEnable           = ["NEG"];
+COMP1.hysteresis              = "DL_COMP_HYSTERESIS_30";
+COMP1.vSource                 = "DL_COMP_REF_SOURCE_VDDA_DAC";
+COMP1.controlSelect           = "DL_COMP_DAC_CONTROL_SW";
+COMP1.pubChanID               = 2;
+COMP1.enabledEvents           = ["DL_COMP_EVENT_OUTPUT_EDGE","DL_COMP_EVENT_OUTPUT_READY"];
+COMP1.setDACCode0             = 0x80;
+COMP1.negChannel              = "DL_COMP_IMSEL_CHANNEL_2";
+COMP1.peripheral.$assign      = "COMP0";
+COMP1.compPinNeg2Config.$name = "ti_driverlib_gpio_GPIOPinGeneric1";
+
+COMPARE1.$name              = "COMPARE_0";
+COMPARE1.timerPeriod        = 65535;
+COMPARE1.timerStartTimer    = true;
+COMPARE1.triggerSelect      = "Trigger";
+COMPARE1.compareMode        = "EDGE_COUNT_UP";
+COMPARE1.subscriberPort     = "FSUB0";
+COMPARE1.subscriberChannel  = 2;
+COMPARE1.peripheral.$assign = "TIMG0";
+
+DAC12.dacFIFOThresh             = "TWO_QTRS_EMPTY";
+DAC12.dacSampleTimerRate        = "100K";
+DAC12.dacOutputPinEn            = true;
+DAC12.dacAmplifier              = "ON";
+DAC12.dacFIFOTrigger            = "HWTRIG0";
+DAC12.peripheral.OutPin.$assign = "PA15";
+DAC12.OutPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric2";
+
+GPIO1.$name                         = "GPIO_OLED_CTRL";
+GPIO1.associatedPins.create(2);
+GPIO1.associatedPins[0].$name       = "OLED_DC";
+GPIO1.associatedPins[0].pin.$assign = "PB17";
+GPIO1.associatedPins[1].$name       = "OLED_RST";
+GPIO1.associatedPins[1].pin.$assign = "PA11";
+
+SPI1.$name                                 = "SPI_OLED_CTRL_PORT";
+SPI1.chipSelect                            = ["2"];
+SPI1.direction                             = "PICO";
+SPI1.enabledDMAEvent2Triggers              = "DL_SPI_DMA_INTERRUPT_TX";
+SPI1.sclkPinConfig.direction               = scripting.forceWrite("OUTPUT");
+SPI1.sclkPinConfig.onlyInternalResistor    = scripting.forceWrite(false);
+SPI1.sclkPinConfig.passedPeripheralType    = scripting.forceWrite("Digital");
+SPI1.sclkPinConfig.$name                   = "ti_driverlib_gpio_GPIOPinGeneric6";
+SPI1.mosiPinConfig.direction               = scripting.forceWrite("OUTPUT");
+SPI1.mosiPinConfig.hideOutputInversion     = scripting.forceWrite(false);
+SPI1.mosiPinConfig.onlyInternalResistor    = scripting.forceWrite(false);
+SPI1.mosiPinConfig.passedPeripheralType    = scripting.forceWrite("Digital");
+SPI1.mosiPinConfig.$name                   = "ti_driverlib_gpio_GPIOPinGeneric7";
+SPI1.cs2PinConfig.$name                    = "ti_driverlib_gpio_GPIOPinGeneric9";
+SPI1.peripheral.sclkPin.$assign            = "PB9";
+SPI1.peripheral.mosiPin.$assign            = "PB8";
+SPI1.peripheral.cs2Pin.$assign             = "PB0";
+SPI1.DMA_CHANNEL_EVENT2.$name              = "DMA_CH2";
+SPI1.DMA_CHANNEL_EVENT2.srcLength          = "BYTE";
+SPI1.DMA_CHANNEL_EVENT2.dstLength          = "BYTE";
+SPI1.DMA_CHANNEL_EVENT2.enableInterrupt    = true;
+SPI1.DMA_CHANNEL_EVENT2.addressMode        = "b2f";
+SPI1.DMA_CHANNEL_EVENT2.peripheral.$assign = "DMA_CH2";
+
+SYSCTL.SYSPLL_CLK0En = true;
+SYSCTL.MCLKSource    = "HSCLK";
+SYSCTL.clockTreeEn   = true;
+SYSCTL.MFPCLKEn      = true;
+
+TIMER1.$name                       = "TIMER_0";
+TIMER1.timerMode                   = "PERIODIC";
+TIMER1.event1PublisherChannel      = 1;
+TIMER1.event1ControllerInterruptEn = ["ZERO_EVENT"];
+TIMER1.event2PublisherChannel      = 4;
+TIMER1.event2ControllerInterruptEn = ["ZERO_EVENT"];
+TIMER1.timerPeriod                 = "1.3us";
+
+TIMER2.$name                       = "TIMER_1";
+TIMER2.timerMode                   = "PERIODIC";
+TIMER2.timerStartTimer             = true;
+TIMER2.event1PublisherChannel      = 3;
+TIMER2.event1ControllerInterruptEn = ["ZERO_EVENT"];
+TIMER2.timerPeriod                 = "1us";
+
+TIMER3.$name            = "TIMER_2";
+TIMER3.timerClkPrescale = 256;
+TIMER3.timerMode        = "PERIODIC";
+TIMER3.timerPeriod      = "1s";
+TIMER3.timerStartTimer  = true;
+TIMER3.interrupts       = ["ZERO"];
+TIMER3.timerClkDiv      = 8;
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+ADC121.peripheral.$suggestSolution            = "ADC0";
+ADC122.peripheral.$suggestSolution            = "ADC1";
+Board.peripheral.$suggestSolution             = "DEBUGSS";
+Board.peripheral.swclkPin.$suggestSolution    = "PA20";
+Board.peripheral.swdioPin.$suggestSolution    = "PA19";
+COMP1.peripheral.compPinNeg2.$suggestSolution = "PA13";
+DAC12.peripheral.$suggestSolution             = "DAC0";
+SPI1.peripheral.$suggestSolution              = "SPI1";
+TIMER1.peripheral.$suggestSolution            = "TIMG6";
+TIMER2.peripheral.$suggestSolution            = "TIMA1";
+TIMER3.peripheral.$suggestSolution            = "TIMA0";

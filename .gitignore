@@ -1,0 +1,22 @@
+# Build output
+**/Debug/
+*.o
+*.out
+*.hex
+*.binary
+*.map
+*.d_raw
+*_linkInfo.xml
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# IDE internals
+.theia/
+.claude/
+.mcp.json
+
+# Editor backups
+*~

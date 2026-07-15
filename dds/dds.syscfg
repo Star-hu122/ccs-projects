@@ -1,0 +1,141 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "MSPM0G350X" --part "Default" --package "LQFP-64(PM)" --product "mspm0_sdk@2.10.00.04"
+ * @v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --product "mspm0_sdk@2.10.00.04"
+ * @versions {"tool":"1.27.0+4565"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const ADC12    = scripting.addModule("/ti/driverlib/ADC12", {}, false);
+const ADC121   = ADC12.addInstance();
+const ADC122   = ADC12.addInstance();
+const Board    = scripting.addModule("/ti/driverlib/Board");
+const CAPTURE  = scripting.addModule("/ti/driverlib/CAPTURE", {}, false);
+const CAPTURE1 = CAPTURE.addInstance();
+const CAPTURE2 = CAPTURE.addInstance();
+const COMP     = scripting.addModule("/ti/driverlib/COMP", {}, false);
+const COMP1    = COMP.addInstance();
+const COMP2    = COMP.addInstance();
+const DAC12    = scripting.addModule("/ti/driverlib/DAC12");
+const GPIO     = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const GPIO1    = GPIO.addInstance();
+const SYSCTL   = scripting.addModule("/ti/driverlib/SYSCTL");
+const TIMER    = scripting.addModule("/ti/driverlib/TIMER", {}, false);
+const TIMER1   = TIMER.addInstance();
+const UART     = scripting.addModule("/ti/driverlib/UART", {}, false);
+const UART1    = UART.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+ADC121.$name               = "ADC12_0";
+ADC121.adcPin0Config.$name = "ti_driverlib_gpio_GPIOPinGeneric2";
+
+ADC122.$name               = "ADC12_1";
+ADC122.powerDownMode       = "DL_ADC12_POWER_DOWN_MODE_MANUAL";
+ADC122.adcPin0Config.$name = "ti_driverlib_gpio_GPIOPinGeneric5";
+
+Board.configureVDDA = true;
+
+CAPTURE1.$name          = "CAPTURE_0";
+CAPTURE1.captSelect     = "Trigger";
+CAPTURE1.subscriberPort = "FSUB0";
+
+CAPTURE2.captSelect        = "Trigger";
+CAPTURE2.subscriberPort    = "FSUB0";
+CAPTURE2.subscriberChannel = 3;
+CAPTURE2.captMode          = "EDGE_TIME_UP";
+CAPTURE2.interrupts        = ["CC0_UP","ZERO"];
+CAPTURE2.timerPeriod       = "65535";
+CAPTURE2.timerStartTimer   = true;
+CAPTURE2.$name             = "CAPTURE_0";
+
+COMP1.$name = "COMP_0";
+
+COMP2.$name                   = "COMP_1";
+COMP2.channelEnable           = ["NEG"];
+COMP2.hysteresis              = "DL_COMP_HYSTERESIS_30";
+COMP2.vSource                 = "DL_COMP_REF_SOURCE_VDDA_DAC";
+COMP2.pubChanID               = 3;
+COMP2.enabledEvents           = ["DL_COMP_EVENT_OUTPUT_EDGE"];
+COMP2.compPinNeg0Config.$name = "ti_driverlib_gpio_GPIOPinGeneric0";
+
+DAC12.dacOutputPinEn            = true;
+DAC12.dacAmplifier              = "ON";
+DAC12.peripheral.OutPin.$assign = "PA15";
+DAC12.OutPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric1";
+DAC12.OutPinConfig.enableConfig = true;
+
+GPIO1.$name                               = "GPIO_KEY";
+GPIO1.associatedPins.create(8);
+GPIO1.associatedPins[0].direction         = "INPUT";
+GPIO1.associatedPins[0].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[0].$name             = "PIN_0";
+GPIO1.associatedPins[0].pin.$assign       = "PA8";
+GPIO1.associatedPins[1].$name             = "PIN_1";
+GPIO1.associatedPins[1].direction         = "INPUT";
+GPIO1.associatedPins[1].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[1].pin.$assign       = "PA28";
+GPIO1.associatedPins[2].$name             = "PIN_2";
+GPIO1.associatedPins[2].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[2].direction         = "INPUT";
+GPIO1.associatedPins[2].pin.$assign       = "PA27";
+GPIO1.associatedPins[3].$name             = "PIN_3";
+GPIO1.associatedPins[3].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[3].direction         = "INPUT";
+GPIO1.associatedPins[3].pin.$assign       = "PA22";
+GPIO1.associatedPins[4].$name             = "PIN_4";
+GPIO1.associatedPins[4].direction         = "INPUT";
+GPIO1.associatedPins[4].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[4].pin.$assign       = "PA18";
+GPIO1.associatedPins[5].$name             = "PIN_5";
+GPIO1.associatedPins[5].direction         = "INPUT";
+GPIO1.associatedPins[5].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[5].pin.$assign       = "PA24";
+GPIO1.associatedPins[6].$name             = "PIN_6";
+GPIO1.associatedPins[6].direction         = "INPUT";
+GPIO1.associatedPins[6].internalResistor  = "PULL_UP";
+GPIO1.associatedPins[6].pin.$assign       = "PA17";
+GPIO1.associatedPins[7].$name             = "PIN_7";
+GPIO1.associatedPins[7].launchPadShortcut = "LED2RedEn";
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.MFPCLKEn              = true;
+
+TIMER1.$name           = "TIMER_0";
+TIMER1.timerMode       = "PERIODIC";
+TIMER1.timerStartTimer = true;
+TIMER1.interrupts      = ["ZERO"];
+TIMER1.timerPeriod     = "5us";
+
+UART1.$name             = "UART_0";
+UART1.txPinConfig.$name = "ti_driverlib_gpio_GPIOPinGeneric3";
+UART1.rxPinConfig.$name = "ti_driverlib_gpio_GPIOPinGeneric4";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+ADC121.peripheral.$suggestSolution            = "ADC1";
+ADC121.peripheral.adcPin0.$suggestSolution    = "<error>";
+ADC122.peripheral.$suggestSolution            = "ADC0";
+ADC122.peripheral.adcPin0.$suggestSolution    = "<error>";
+Board.peripheral.$suggestSolution             = "DEBUGSS";
+Board.peripheral.swclkPin.$suggestSolution    = "PA20";
+Board.peripheral.swdioPin.$suggestSolution    = "PA19";
+CAPTURE1.peripheral.$suggestSolution          = "TIMA1";
+CAPTURE2.peripheral.$suggestSolution          = "TIMA0";
+COMP1.peripheral.$suggestSolution             = "COMP0";
+COMP2.peripheral.$suggestSolution             = "COMP1";
+COMP2.peripheral.compPinNeg0.$suggestSolution = "PB27";
+DAC12.peripheral.$suggestSolution             = "DAC0";
+GPIO1.associatedPins[7].pin.$suggestSolution  = "PB26";
+SYSCTL.peripheral.$suggestSolution            = "SYSCTL";
+TIMER1.peripheral.$suggestSolution            = "TIMG0";
+UART1.peripheral.$suggestSolution             = "UART0";
+UART1.peripheral.rxPin.$suggestSolution       = "PA1";
+UART1.peripheral.txPin.$suggestSolution       = "PA0";
